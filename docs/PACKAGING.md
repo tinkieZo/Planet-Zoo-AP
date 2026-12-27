@@ -74,7 +74,18 @@ or directly:
 ```powershell
 .\.venv\Scripts\python.exe -m PyInstaller --noconfirm --clean pz-ap-client.spec
 ```
-Output: **`dist\pz-ap-client\`** (~85 MB) containing `pz-ap-client.exe` + `_internal\`.
+Output: **`dist\pz-ap-client\`** (~85 MB) containing `pz-ap-client.exe` + `pz-ap-client.pkg` + `_internal\`.
+
+### Stable launcher (antivirus false positives)
+
+The client code lives in `pz-ap-client.pkg`, not in the exe (`append_pkg=False`), and the spec pins the
+exe's build timestamp and version resource. The exe is therefore **byte-identical between releases**, so a
+false positive that a vendor has cleared should not come back with every new version.
+- **Keep the exe and the `.pkg` together and don't rename either**: the exe finds the `.pkg` by its own name.
+- The exe changes only with PyInstaller, its icon/`EXE` options or the version resource. Don't put the
+  release version in that resource; bump `CLIENT_VERSION` in `pz_ap_client/__init__.py` instead.
+- **Publish the zip's SHA-256** (printed by `-Version` builds). The exe's hash doesn't cover the client code.
+- If the launcher's SHA-256 changed, upload the exe to VirusTotal before releasing and report false positives.
 
 **Automatic guards against the stale-runtime bug** (run by `build-exe.ps1` after a successful build):
 - It **refreshes the bundled runtime from System32** (`MSVCP140*`, `VCRUNTIME140*`, `ucrtbase`,

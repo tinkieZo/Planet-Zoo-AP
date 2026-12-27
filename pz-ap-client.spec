@@ -156,6 +156,38 @@ a = Analysis(
 # is what has been verified to run on clean target machines, whereas relying on the target's System32
 # runtime failed on a target whose own System32 copy was stale.
 
+# STABLE LAUNCHER (antivirus false positives): by default PyInstaller appends all our code to the exe, so
+# every release is a brand-new unknown binary that antivirus vendors have to judge from scratch. Instead:
+#   * append_pkg=False puts the code in pz-ap-client.pkg NEXT TO the exe (the exe needs it, same base name);
+#   * the PE build timestamp is pinned;
+#   * the version resource below describes the LAUNCHER and stays constant.
+# The exe is then byte-identical across releases, so a vendor's clearance and its reputation carry over. It
+# only changes with PyInstaller, the icon/EXE options or this resource. So do NOT put the release version
+# here: that lives in pz_ap_client.CLIENT_VERSION. See docs/PACKAGING.md.
+os.environ["SOURCE_DATE_EPOCH"] = "1767225600"  # 2026-01-01 UTC; any constant works, but never change it
+
+from PyInstaller.utils.win32.versioninfo import (
+    FixedFileInfo, StringFileInfo, StringStruct, StringTable, VarFileInfo, VarStruct, VSVersionInfo,
+)
+
+LAUNCHER_VERSION = (1, 0, 0, 0)
+version_info = VSVersionInfo(
+    ffi=FixedFileInfo(filevers=LAUNCHER_VERSION, prodvers=LAUNCHER_VERSION),
+    kids=[
+        StringFileInfo([StringTable("040904B0", [
+            StringStruct("CompanyName", "Planet-Zoo-AP project"),
+            StringStruct("FileDescription", "Planet Zoo Archipelago client launcher (unofficial)"),
+            StringStruct("FileVersion", "1.0.0.0"),
+            StringStruct("InternalName", "pz-ap-client"),
+            StringStruct("LegalCopyright", "Licensed under the GNU GPL v3"),
+            StringStruct("OriginalFilename", "pz-ap-client.exe"),
+            StringStruct("ProductName", "Planet-Zoo-AP"),
+            StringStruct("ProductVersion", "1.0.0.0"),
+        ])]),
+        VarFileInfo([VarStruct("Translation", [0x0409, 1200])]),
+    ],
+)
+
 pyz = PYZ(a.pure)
 
 exe = EXE(
@@ -164,6 +196,8 @@ exe = EXE(
     [],
     exclude_binaries=True,
     name='pz-ap-client',
+    append_pkg=False,
+    version=version_info,
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,

@@ -6,7 +6,10 @@
 #   .\build-exe.ps1 -ApSource D:\Archipelago   # bundle an Archipelago install from elsewhere
 #   $env:PZ_AP_SOURCE = 'D:\Archipelago'; .\build-exe.ps1   # same, via env var
 #   .\build-exe.ps1 -Version 0.1.4       # ...and produce pz-ap-client-v0.1.4-win64.zip
-param([string]$ApSource, [string]$CobraSource, [switch]$SkipSelfTest, [string]$VenvPath, [string]$Version)
+#   .\build-exe.ps1 -MaxCores 2          # PyInstaller on at most 2 cores (default: half of them)
+#   .\build-exe.ps1 -FullSpeed           # normal priority, all cores (the old behaviour)
+param([string]$ApSource, [string]$CobraSource, [switch]$SkipSelfTest, [string]$VenvPath, [string]$Version,
+      [int]$MaxCores, [switch]$FullSpeed)
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
 # Which venv to freeze. -VenvPath overrides; otherwise prefer the staged Python 3.13 venv (.venv313)
@@ -146,8 +149,30 @@ Push-Location $root
 $prevEAP = $ErrorActionPreference
 $ErrorActionPreference = 'Continue'
 try {
-    & $venvPy -m PyInstaller --noconfirm --clean (Join-Path $root 'pz-ap-client.spec')
-    $code = $LASTEXITCODE
+    if ($FullSpeed) {
+        & $venvPy -m PyInstaller --noconfirm --clean (Join-Path $root 'pz-ap-client.spec')
+        $code = $LASTEXITCODE
+    } else {
+        # Keep the desktop responsive: run PyInstaller at BelowNormal priority on a subset of the cores.
+        # Its worker subprocesses inherit both (they're spawned after we set them). Only the build process
+        # is throttled - the calling shell keeps its normal priority.
+        $cores = [Environment]::ProcessorCount
+        if ($MaxCores -le 0) { $MaxCores = [Math]::Max(1, [Math]::Floor($cores / 2)) }
+        $MaxCores = [Math]::Min($MaxCores, $cores)
+        $spec = Join-Path $root 'pz-ap-client.spec'
+        $proc = Start-Process -FilePath $venvPy -NoNewWindow -PassThru `
+            -ArgumentList @('-m', 'PyInstaller', '--noconfirm', '--clean', "`"$spec`"")
+        $null = $proc.Handle   # cache the handle so ExitCode is readable after the process exits
+        try {
+            $proc.PriorityClass = [System.Diagnostics.ProcessPriorityClass]::BelowNormal
+            if ($MaxCores -lt $cores) { $proc.ProcessorAffinity = [IntPtr]([long](1L -shl $MaxCores) - 1) }
+        } catch {
+            Write-Warning "Could not lower the build's priority ($($_.Exception.Message)) - continuing at full speed."
+        }
+        Write-Host "PyInstaller running at BelowNormal priority on $MaxCores of $cores cores (-FullSpeed to disable)."
+        $proc.WaitForExit()
+        $code = $proc.ExitCode
+    }
 } finally {
     $ErrorActionPreference = $prevEAP
     Pop-Location
@@ -159,6 +184,10 @@ if ($code -ne 0) {
 
 $exe = Join-Path $root 'dist\pz-ap-client\pz-ap-client.exe'
 $internal = Join-Path $root 'dist\pz-ap-client\_internal'
+# The client code ships in a .pkg beside the exe (append_pkg=False in the spec), so the exe stays
+# byte-identical between releases. The exe cannot start without it.
+$pkg = Join-Path $root 'dist\pz-ap-client\pz-ap-client.pkg'
+if (-not (Test-Path $pkg)) { Write-Error "Build is missing $pkg - the exe will not start."; exit 1 }
 Write-Host "`nBuilt: $exe" -ForegroundColor Green
 
 # Refresh the bundled VC++/UCRT runtime from System32 when System32's copy is NEWER. This is THE fix for
@@ -252,7 +281,10 @@ if ($Version) {
     & $venvPy (Join-Path $root 'tools\make_release_zip.py') (Join-Path $root 'dist\pz-ap-client') $zipPath
     if ($LASTEXITCODE -ne 0) { Write-Error "release zip failed"; exit 1 }
     Write-Host "Release zip: $zipName (spec-compliant entry paths - safe for Linux/mac unpackers)" -ForegroundColor Green
+    # Publish the ZIP hash: the exe is only the launcher, so its hash does not cover the client code.
+    Write-Host ("  zip SHA-256: " + (Get-FileHash $zipPath -Algorithm SHA256).Hash.ToLower())
 }
 
+Write-Host ("Launcher SHA-256 (should match the previous release): " + (Get-FileHash $exe -Algorithm SHA256).Hash.ToLower())
 Write-Host "`nRun:   .\dist\pz-ap-client\pz-ap-client.exe <host:port> --name <slot> [--memory]"
 exit 0

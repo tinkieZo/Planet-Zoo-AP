@@ -66,6 +66,17 @@ def test_location_ids_match_apworld(gd):
         f"renamed={[i for i in (set(ap) & set(by_id)) if ap[i] != by_id[i]][:5]}")
 
 
+def test_species_gates_match_apworld(gd):
+    """The market gate must ask for exactly what the APWorld's logic does (rules.set_species_gate):
+    permit, water tools, barrier level. Stricter here = a check the seed thinks is reachable isn't."""
+    want = {}
+    for s in _entries(_DATA / "specieses.json"):
+        want[s["stringid"]] = ({f"permit_{s['stringid']}"}
+                               | ({"water_tools"} if s["water_needed"] else set())
+                               | ({f"barrier_{s['fence_grade']}"} if s["fence_grade"] else set()))
+    assert {s.key: set(s.gate_tokens) for s in gd.species} == want
+
+
 def test_every_permit_has_a_species(gd):
     """Every species_unlock item's species_key must be a real species in data.json (so the
     permit/market gates can resolve it)."""

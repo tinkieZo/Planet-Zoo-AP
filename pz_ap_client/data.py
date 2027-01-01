@@ -79,7 +79,8 @@ class Species:
     def gate_tokens(self) -> tuple:
         """The gate expression split into required tokens (``"a + b"`` -> ``("a","b")``).
         Tokens are unlock identifiers: ``start`` (always), ``permit_<species>`` (a species
-        permit), a tool key (e.g. ``water_tools``), or a facility key (e.g. ``research_centre``)."""
+        permit), a tool key (e.g. ``water_tools``), a facility key (e.g. ``research_centre``), or
+        ``barrier_<N>`` (at least N received Progressive Barrier Levels)."""
         return tuple(t.strip() for t in self.gate.split("+") if t.strip())
 
 
@@ -122,8 +123,10 @@ class GameData:
 
     # -- species purchase-gating (the PermitGate substitutes a purchase-block for any
     #    species gate token it can enforce: a species permit, or a tool we can't gate
-    #    natively like water_tools). Facility tokens (research_centre/workshop) are NOT
-    #    enforced here - they have their own gates - so this stays a no-op for them. ----
+    #    natively like water_tools, or the barrier level its habitat needs - so a habitat
+    #    animal is never offered before it can be housed). Facility tokens (research_centre/
+    #    workshop) are NOT enforced here - they have their own gates - so this stays a no-op
+    #    for them. ----
 
     def tool_keys(self) -> set:
         """All tool keys that have a ``tool_unlock`` item (e.g. ``{"water_tools"}``)."""
@@ -132,16 +135,18 @@ class GameData:
 
     def species_purchase_tokens(self, s: "Species") -> tuple:
         """The gate tokens of ``s`` that the purchase-block enforces: species permits
-        (``permit_*``) and tool tokens (a ``tool_unlock`` key). Excludes facility/``start``
-        tokens. Empty -> the species is never purchase-blocked."""
+        (``permit_*``), barrier levels (``barrier_*``) and tool tokens (a ``tool_unlock`` key).
+        Excludes facility/``start`` tokens. Empty -> the species is never purchase-blocked."""
         tk = self.tool_keys()
-        return tuple(t for t in s.gate_tokens if t.startswith("permit_") or t in tk)
+        return tuple(t for t in s.gate_tokens if t.startswith(("permit_", "barrier_")) or t in tk)
 
     def satisfied_purchase_tokens(self, received_item_ids: Iterable[int]) -> set:
         """Given received item IDs, the set of purchase-relevant gate tokens now satisfied:
-        ``permit_<species>`` from each received ``species_unlock``, and each received
-        ``tool_unlock``'s tool key."""
+        ``permit_<species>`` from each received ``species_unlock``, each received
+        ``tool_unlock``'s tool key, and ``barrier_1..N`` for N received Progressive Barrier
+        Levels. Copies COUNT, so pass every received id (duplicates included), not a set."""
         tokens = set()
+        barrier_levels = 0
         for iid in received_item_ids:
             it = self.item_by_id.get(iid)
             if it is None:
@@ -154,6 +159,10 @@ class GameData:
                 k = it.effect_args.get("tool_key")
                 if k:
                     tokens.add(k)
+            elif (it.effect_type == "progressive_research_reward"
+                    and it.effect_args.get("family") == "barrier"):
+                barrier_levels += 1
+                tokens.add(f"barrier_{barrier_levels}")
         return tokens
 
     def purchase_universe(self) -> set:
@@ -163,8 +172,8 @@ class GameData:
     def purchase_blocked_species(self, received_item_ids: Iterable[int]) -> set:
         """Species keys whose purchase the gate should block now: any species with a
         purchase token that is not yet satisfied by the received items. AND-semantics -
-        e.g. saltwater_croc (``water_tools + permit_saltwater_croc``) stays blocked until
-        BOTH arrive; nile_hippo (``water_tools``) until water_tools arrives."""
+        e.g. scroc (``permit_scroc + water_tools + barrier_2``) stays blocked until its permit,
+        water_tools AND two Progressive Barrier Levels have arrived."""
         sat = self.satisfied_purchase_tokens(received_item_ids)
         blocked = set()
         for s in self.species:

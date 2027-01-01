@@ -16,326 +16,326 @@
       "key": "aardvark",
       "name": "Aardvark",
       "engine_token": "aardvark",
-      "gate": "permit_aardvark"
+      "gate": "permit_aardvark + barrier_2"
     },
     {
       "key": "abuffalo",
       "name": "African Buffalo",
       "engine_token": "africanbuffalo",
-      "gate": "permit_abuffalo + water_tools"
+      "gate": "permit_abuffalo + water_tools + barrier_3"
     },
     {
       "key": "aleopard",
       "name": "African Leopard",
       "engine_token": "africanleopard",
-      "gate": "permit_aleopard"
+      "gate": "permit_aleopard + barrier_3"
     },
     {
       "key": "aelephant",
       "name": "African Savannah Elephant",
       "engine_token": "africanelephant",
-      "gate": "permit_aelephant + water_tools"
+      "gate": "permit_aelephant + water_tools + barrier_4"
     },
     {
       "key": "adog",
       "name": "African Wild Dog",
       "engine_token": "africanwilddog",
-      "gate": "permit_adog"
+      "gate": "permit_adog + barrier_2"
     },
     {
       "key": "atortoise",
       "name": "Aldabra Giant Tortoise",
       "engine_token": "aldabragianttortoise",
-      "gate": "permit_atortoise"
+      "gate": "permit_atortoise + barrier_1"
     },
     {
       "key": "abison",
       "name": "American Bison",
       "engine_token": "americanbison",
-      "gate": "permit_abison"
+      "gate": "permit_abison + barrier_3"
     },
     {
       "key": "bcamel",
       "name": "Bactrian Camel",
       "engine_token": "bactriancamel",
-      "gate": "permit_bcamel"
+      "gate": "permit_bcamel + barrier_2"
     },
     {
       "key": "btapir",
       "name": "Bairds Tapir",
       "engine_token": "bairdstapir",
-      "gate": "permit_btapir + water_tools"
+      "gate": "permit_btapir + water_tools + barrier_2"
     },
     {
       "key": "btiger",
       "name": "Bengal Tiger",
       "engine_token": "bengaltiger",
-      "gate": "permit_btiger"
+      "gate": "permit_btiger + barrier_3"
     },
     {
       "key": "bwildebeest",
       "name": "Black Wildebeest",
       "engine_token": "blackwildebeest",
-      "gate": "permit_bwildebeest"
+      "gate": "permit_bwildebeest + barrier_2"
     },
     {
       "key": "blemur",
       "name": "Black and White Ruffed Lemur",
       "engine_token": "blackwhiteruffedlemur",
-      "gate": "permit_blemur"
+      "gate": "permit_blemur + barrier_2"
     },
     {
       "key": "bongo",
       "name": "Bongo",
       "engine_token": "bongo",
-      "gate": "permit_bongo"
+      "gate": "permit_bongo + barrier_2"
     },
     {
       "key": "bonobo",
       "name": "Bonobo",
       "engine_token": "bonobo",
-      "gate": "permit_bonobo"
+      "gate": "permit_bonobo + barrier_3"
     },
     {
       "key": "borangutan",
       "name": "Bornean Orangutan",
       "engine_token": "borneanorangutan",
-      "gate": "permit_borangutan"
+      "gate": "permit_borangutan + barrier_3"
     },
     {
       "key": "cheetah",
       "name": "Cheetah",
       "engine_token": "cheetah",
-      "gate": "permit_cheetah"
+      "gate": "permit_cheetah + barrier_2"
     },
     {
       "key": "cpangolin",
       "name": "Chinese Pangolin",
       "engine_token": "chinesepangolin",
-      "gate": "permit_cpangolin"
+      "gate": "permit_cpangolin + barrier_2"
     },
     {
       "key": "cpeccary",
       "name": "Collared Peccary",
       "engine_token": "collaredpeccary",
-      "gate": "permit_cpeccary"
+      "gate": "permit_cpeccary + barrier_2"
     },
     {
       "key": "costrich",
       "name": "Common Ostrich",
       "engine_token": "commonostrich",
-      "gate": "permit_costrich"
+      "gate": "permit_costrich + barrier_2"
     },
     {
       "key": "cwarthog",
       "name": "Common Warthog",
       "engine_token": "commonwarthog",
-      "gate": "permit_cwarthog"
+      "gate": "permit_cwarthog + barrier_2"
     },
     {
       "key": "fbear",
       "name": "Formosan Black Bear",
       "engine_token": "formosanblackbear",
-      "gate": "permit_fbear"
+      "gate": "permit_fbear + barrier_4"
     },
     {
       "key": "gtortoise",
       "name": "Galapagos Giant Tortoise",
       "engine_token": "galapagosgianttortoise",
-      "gate": "permit_gtortoise"
+      "gate": "permit_gtortoise + barrier_1"
     },
     {
       "key": "gemsbok",
       "name": "Gemsbok",
       "engine_token": "gemsbok",
-      "gate": "permit_gemsbok"
+      "gate": "permit_gemsbok + barrier_2"
     },
     {
       "key": "gharial",
       "name": "Gharial",
       "engine_token": "gharial",
-      "gate": "permit_gharial + water_tools"
+      "gate": "permit_gharial + water_tools + barrier_2"
     },
     {
       "key": "gpanda",
       "name": "Giant Panda",
       "engine_token": "giantpanda",
-      "gate": "permit_gpanda",
+      "gate": "permit_gpanda + barrier_4",
       "flagship": true
     },
     {
       "key": "gflamingo",
       "name": "Greater Flamingo",
       "engine_token": "greaterflamingo",
-      "gate": "permit_gflamingo + water_tools"
+      "gate": "permit_gflamingo + water_tools + barrier_1"
     },
     {
       "key": "gbear",
       "name": "Grizzly Bear",
       "engine_token": "grizzlybear",
-      "gate": "permit_gbear"
+      "gate": "permit_gbear + barrier_4"
     },
     {
       "key": "hbear",
       "name": "Himalayan Brown Bear",
       "engine_token": "himalayanbrownbear",
-      "gate": "permit_hbear"
+      "gate": "permit_hbear + barrier_4"
     },
     {
       "key": "hippo",
       "name": "Hippopotamus",
       "engine_token": "hippopotamus",
-      "gate": "permit_hippo + water_tools"
+      "gate": "permit_hippo + water_tools + barrier_4"
     },
     {
       "key": "ielephant",
       "name": "Indian Elephant",
       "engine_token": "indianelephant",
-      "gate": "permit_ielephant + water_tools"
+      "gate": "permit_ielephant + water_tools + barrier_4"
     },
     {
       "key": "ipeafowl",
       "name": "Indian Peafowl",
       "engine_token": "indianpeafowl",
-      "gate": "permit_ipeafowl"
+      "gate": "permit_ipeafowl + barrier_1"
     },
     {
       "key": "irhino",
       "name": "Indian Rhinoceros",
       "engine_token": "indianrhinoceros",
-      "gate": "permit_irhino + water_tools"
+      "gate": "permit_irhino + water_tools + barrier_4"
     },
     {
       "key": "jmacaque",
       "name": "Japanese Macaque",
       "engine_token": "japanesemacaque",
-      "gate": "permit_jmacaque"
+      "gate": "permit_jmacaque + barrier_2"
     },
     {
       "key": "mandrill",
       "name": "Mandrill",
       "engine_token": "mandrill",
-      "gate": "permit_mandrill"
+      "gate": "permit_mandrill + barrier_2"
     },
     {
       "key": "nmonitor",
       "name": "Nile Monitor",
       "engine_token": "nilemonitor",
-      "gate": "permit_nmonitor + water_tools"
+      "gate": "permit_nmonitor + water_tools + barrier_2"
     },
     {
       "key": "nyala",
       "name": "Nyala",
       "engine_token": "nyala",
-      "gate": "permit_nyala"
+      "gate": "permit_nyala + barrier_2"
     },
     {
       "key": "okapi",
       "name": "Okapi",
       "engine_token": "okapi",
-      "gate": "permit_okapi"
+      "gate": "permit_okapi + barrier_2"
     },
     {
       "key": "pzebra",
       "name": "Plains Zebra",
       "engine_token": "plainszebra",
-      "gate": "permit_pzebra"
+      "gate": "permit_pzebra + barrier_2"
     },
     {
       "key": "pantelope",
       "name": "Pronghorn Antelope",
       "engine_token": "pronghornantelope",
-      "gate": "permit_pantelope"
+      "gate": "permit_pantelope + barrier_2"
     },
     {
       "key": "rdeer",
       "name": "Red Deer",
       "engine_token": "reddeer",
-      "gate": "permit_rdeer"
+      "gate": "permit_rdeer + barrier_2"
     },
     {
       "key": "rpanda",
       "name": "Red Panda",
       "engine_token": "redpanda",
-      "gate": "permit_rpanda"
+      "gate": "permit_rpanda + barrier_2"
     },
     {
       "key": "relemur",
       "name": "Red Ruffed Lemur",
       "engine_token": "redruffedlemur",
-      "gate": "permit_relemur"
+      "gate": "permit_relemur + barrier_2"
     },
     {
       "key": "rgiraffe",
       "name": "Reticulated Giraffe",
       "engine_token": "reticulatedgiraffe",
-      "gate": "permit_rgiraffe"
+      "gate": "permit_rgiraffe + barrier_3"
     },
     {
       "key": "rilemur",
       "name": "Ring Tailed Lemur",
       "engine_token": "ringtailedlemur",
-      "gate": "permit_rilemur"
+      "gate": "permit_rilemur + barrier_2"
     },
     {
       "key": "santelope",
       "name": "Sable Antelope",
       "engine_token": "sableantelope",
-      "gate": "permit_santelope"
+      "gate": "permit_santelope + barrier_2"
     },
     {
       "key": "scroc",
       "name": "Saltwater Crocodile",
       "engine_token": "saltwatercrocodile",
-      "gate": "permit_scroc + water_tools"
+      "gate": "permit_scroc + water_tools + barrier_2"
     },
     {
       "key": "stiger",
       "name": "Siberian Tiger",
       "engine_token": "siberiantiger",
-      "gate": "permit_stiger"
+      "gate": "permit_stiger + barrier_3"
     },
     {
       "key": "sleopard",
       "name": "Snow Leopard",
       "engine_token": "snowleopard",
-      "gate": "permit_sleopard"
+      "gate": "permit_sleopard + barrier_2"
     },
     {
       "key": "shyena",
       "name": "Spotted Hyena",
       "engine_token": "spottedhyena",
-      "gate": "permit_shyena"
+      "gate": "permit_shyena + barrier_2"
     },
     {
       "key": "springbok",
       "name": "Springbok",
       "engine_token": "springbok",
-      "gate": "permit_springbok"
+      "gate": "permit_springbok + barrier_2"
     },
     {
       "key": "twolf",
       "name": "Timber Wolf",
       "engine_token": "timberwolf",
-      "gate": "permit_twolf"
+      "gate": "permit_twolf + barrier_2"
     },
     {
       "key": "wlion",
       "name": "West African Lion",
       "engine_token": "westafricanlion",
-      "gate": "permit_wlion"
+      "gate": "permit_wlion + barrier_3"
     },
     {
       "key": "wchimp",
       "name": "Western Chimpanzee",
       "engine_token": "westernchimpanzee",
-      "gate": "permit_wchimp"
+      "gate": "permit_wchimp + barrier_3"
     },
     {
       "key": "wgorilla",
       "name": "Western Lowland Gorilla",
       "engine_token": "westernlowlandgorilla",
-      "gate": "permit_wgorilla"
+      "gate": "permit_wgorilla + barrier_3"
     },
     {
       "key": "acentipede",

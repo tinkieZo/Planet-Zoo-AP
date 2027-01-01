@@ -176,9 +176,13 @@ async def main() -> None:
             def apply_unlocked(self, ids): self.applied.append(list(ids)); return True
             def expire_blocked_listings(self, ids): self.expired.append(list(ids)); return len(ids)
 
-        # ctx2 holds exactly one permit (i_permit) -> that species is purchase-unblocked; every
-        # other species stays blocked, so only it is in the market allow-list.
+        # ctx2 holds exactly one permit (i_permit); add the barrier levels its habitat needs -> that
+        # species is purchase-unblocked; every other species stays blocked, so only it is in the
+        # market allow-list.
         unblocked_key = gd.item_by_id[i_permit].effect_args["species_key"]
+        i_barrier = _eid(gd, "progressive_research_reward", family="barrier")
+        ctx2.items_received = list(ctx2.items_received) + [
+            NetworkItem(i_barrier, 2100 + n, 1, 0) for n in range(6)]
         H = 0x999  # arbitrary fake research handle for that species
         gate = _FakeGate({unblocked_key: H})
         ctx2.market_gate = gate

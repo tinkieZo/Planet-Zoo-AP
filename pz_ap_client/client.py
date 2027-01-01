@@ -380,7 +380,8 @@ class PZContext(CommonContext):
         # Purchase-block universe = every species whose gate has a token we enforce by
         # purchase-block: a species permit (species_unlock), OR a tool we can't gate
         # natively (water_tools - its in-game tool button lives in the data-driven Cobra
-        # UI we can't reach; see docs/OVERNIGHT_2026-06-03.md). Facility tokens
+        # UI we can't reach; see docs/OVERNIGHT_2026-06-03.md), OR the Progressive Barrier
+        # Level its habitat needs (barrier_N). Facility tokens
         # (research_centre/workshop) are NOT in here - they have their own gates.
         self.permit_gate.set_gated(self.game_data.purchase_universe())
         # All facility_unlock keys in this seed, split by enforcement mechanism:
@@ -1129,8 +1130,8 @@ class PZContext(CommonContext):
     def _reconcile_permits(self) -> None:
         """Drive the purchase gate from the COMPLETE set of received items, evaluating each
         species' FULL gate expression (AND-semantics over its purchase tokens). A species is
-        unblocked only when every purchase token in its gate is satisfied - so nile_hippo
-        unblocks on water_tools, and saltwater_croc only on water_tools AND its permit.
+        unblocked only when every purchase token in its gate is satisfied - so scroc needs its
+        permit, water_tools AND two Progressive Barrier Levels, aardvark its permit and the levels.
         Authoritative + idempotent (restart-correct; doesn't rely on the item high-water mark);
         the gate re-syncs only on change."""
         if self.permit_gate is None:

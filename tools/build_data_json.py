@@ -258,13 +258,17 @@ def main() -> None:
         # name the AP server uses). The stringid only drives the trigger mapping (welfare/fa/fb/...).
         locations.append({"id": e["id"], "name": e["label"], **trig})
 
-    # --- species (gate = permit [+ water tools]; flagship = giant panda) ---
+    # --- species (gate = permit [+ water tools] [+ barrier level]; flagship = giant panda) ---
+    # barrier_N = N received Progressive Barrier Levels, mirroring the APWorld's own species rule
+    # (rules.set_species_gate). fence_grade 0 = exhibit species: no barrier needed, no token.
     species = []
     for s in specieses:
         sid, label = s["stringid"], s["label"]
         tokens = [f"permit_{sid}"]
         if s.get("water_needed"):
             tokens.append("water_tools")
+        if s["fence_grade"] > 0:
+            tokens.append(f"barrier_{s['fence_grade']}")
         species.append({"key": sid, "name": label, "engine_token": engine_token(sid, label),
                         "gate": " + ".join(tokens),
                         **({"flagship": True} if sid == "gpanda" else {})})
